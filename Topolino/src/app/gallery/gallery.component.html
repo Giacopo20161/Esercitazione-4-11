@@ -1,0 +1,20 @@
+<section>
+  <h2>Galleria</h2>
+  <div class="search">
+    <input
+      type="search"
+      placeholder="Cerca..."
+      (input)="query.set($any($event.target).value)"
+    />
+  </div>
+
+  <div class="grid" role="list">
+    <article class="card" role="listitem" *ngFor="let item of filtered()">
+      <img [src]="item.img" [alt]="item.title" />
+      <div class="body">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+      </div>
+    </article>
+  </div>
+</section>

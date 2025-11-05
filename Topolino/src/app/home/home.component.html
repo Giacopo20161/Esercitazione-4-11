@@ -1,0 +1,22 @@
+<section>
+  <img class="hero" [src]="hero" [alt]="title + ' hero image'" />
+
+  <div class="meta">
+    <h2 class="title">{{ title }}</h2>
+    <p class="subtitle">{{ subtitle }}</p>
+  </div>
+
+  <p>{{ description }}</p>
+
+  <div class="features" aria-label="Caratteristiche principali">
+    <div class="feature" *ngFor="let f of features">
+      <h4>{{ f.title }}</h4>
+      <p>{{ f.text }}</p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a class="btn" routerLink="/gallery">Vai alla Gallery</a>
+    <a class="btn secondary" routerLink="/about">Leggi il progetto (Fase 1)</a>
+  </div>
+</section>
