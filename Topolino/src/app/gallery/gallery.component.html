@@ -1,11 +1,19 @@
 <section>
-  <h2>Galleria</h2>
-  <div class="search">
-    <input
-      type="search"
-      placeholder="Cerca..."
-      (input)="query.set($any($event.target).value)"
-    />
+  <div class="gallery-header">
+    <h2>Galleria</h2>
+    <div class="search-bar" role="search" aria-label="Cerca nella galleria">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M10 2a8 8 0 105.293 14.293l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2zm0 2a6 6 0 110 12A6 6 0 0110 4z"
+        />
+      </svg>
+      <input
+        class="search-input"
+        type="search"
+        placeholder="Cerca per titolo..."
+        (input)="query.set($any($event.target).value)"
+      />
+    </div>
   </div>
 
   <div class="grid" role="list">

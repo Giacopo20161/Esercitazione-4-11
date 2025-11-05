@@ -10,5 +10,5 @@ import { NavbarComponent } from './navbar';
   styleUrls: ['./app.css']
 })
 export class App {
-  protected readonly title = signal('Topolino');
+  protected readonly title = signal('Topolino & Co');
 }

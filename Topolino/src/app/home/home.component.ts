@@ -9,24 +9,42 @@ import { RouterLink } from '@angular/router';
   templateUrl: './home.component.html',
   styles: [
     `
-      .hero {
-        width: 100%;
-        max-height: 360px;
-        object-fit: cover;
-        border-radius: 8px;
-        display: block;
-        margin-bottom: 1rem;
-      }
+      /* layout container */
       section {
-        max-width: 900px;
+        max-width: 1100px;
         margin: 1.5rem auto;
         padding: 0 1rem;
       }
+
+      .hero-container {
+        display: flex;
+        gap: 1.5rem;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+
+      .hero-left {
+        flex: 0 0 45%;
+      }
+      .hero-right {
+        flex: 1 1 55%;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .hero {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        border-radius: 8px;
+        display: block;
+      }
+
       .meta {
         display: flex;
         flex-direction: column;
-        gap: 0.5rem;
-        margin-bottom: 1rem;
+        gap: 0.25rem;
       }
       .title {
         font-size: 2rem;
@@ -36,22 +54,18 @@ import { RouterLink } from '@angular/router';
         color: #6b7280;
         margin: 0;
       }
-      .features {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 1rem;
-        margin: 1rem 0 2rem;
+      .lead {
+        color: #334155;
+        margin-top: 0.25rem;
       }
-      .feature {
-        padding: 0.75rem;
-        border-radius: 6px;
-        background: #f8fafc;
-        border: 1px solid #e6e9ee;
-      }
+
+      /* features removed - simplified presentation */
+
       .actions {
         display: flex;
         gap: 0.75rem;
-        margin-top: 0.5rem;
+        margin-top: 0.25rem;
+        flex-wrap: wrap;
       }
       .btn {
         padding: 0.5rem 0.9rem;
@@ -63,18 +77,24 @@ import { RouterLink } from '@angular/router';
       .btn.secondary {
         background: #94a3b8;
       }
+
+      /* responsive: stack on small screens */
+      @media (max-width: 800px) {
+        .hero-container {
+          flex-direction: column;
+        }
+        .hero-left,
+        .hero-right {
+          flex: 1 1 auto;
+        }
+      }
     `
   ]
 })
 export class HomeComponent {
   title = 'Topolino';
-  subtitle = 'Demo client-side Angular per esercitazione';
-  hero = 'https://picsum.photos/seed/topolino-hero/1200/400';
+  subtitle = '';
+  hero = 'https://lumiere-a.akamaihd.net/v1/images/eu_mickey-and-friends_hero-bw_m_0b4a88b1.jpeg?region=0,0,1500,1336';
   description =
-    "Topolino è un sito dimostrativo costruito interamente lato client. Mostra una galleria, risorse utili e il documento di progettazione richiesto dall'esercitazione.";
-  features = [
-    { title: 'Interfaccia client-side', text: 'Tutte le funzionalità sono implementate senza backend.' },
-    { title: 'Galleria', text: 'Immagini dinamiche e ricerca client-side.' },
-    { title: 'Documentazione', text: 'Pagina About con analisi e progetto (Fase 1).' }
-  ];
+    'Creato da Walt Disney e Ub Iwerks nel 1928, Topolino è uno dei personaggi più famosi dei fumetti e dei cartoni animati. È un topo antropomorfo intelligente, curioso, ottimista e coraggioso, sempre pronto ad aiutare gli altri. Vive nella città immaginaria di Topolinia e ha amici fidati come Pippo (stravagante ma leale), Paperino (impulsivo ma dal cuore buono) e la sua compagna Minni. Spesso lavora come detective o giornalista, ruoli che lo portano a risolvere misteri e sventare piani criminali; il suo principale antagonista è Gambadilegno. Nel tempo è diventato un\'icona della cultura pop e continua a essere protagonista di fumetti, serie animate e film apprezzati da tutte le generazioni.';
 }

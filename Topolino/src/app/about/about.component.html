@@ -1,22 +1,38 @@
 <section>
-  <h2>Progetto — Fase 1: Analisi e Progettazione</h2>
+  <h2>Progetto — Fase 1: Analisi e Progettazione </h2>
 
-  <h3>1. Titolo e tema</h3>
-  <p>Titolo: Topolino — Demo client-side Angular. Tema: portfolio/galleria didattica senza backend.</p>
+  <h3>1. Titolo del sito e tema</h3>
+  <p>Titolo: Topolino &amp; Co. Tema: sito dimostrativo client-side dedicato a Topolino — presentazione, galleria di fumetti e documentazione didattica.</p>
 
-  <h3>2. Pagine previste</h3>
+  <h3>2. Pagine / sezioni previste</h3>
   <ul>
-    <li>Home — introduzione e risorse</li>
-    <li>Gallery — galleria di immagini gestita client-side</li>
-    <li>About — documento di progettazione (Fase 1) e istruzioni</li>
+    <li>Home — pagina di presentazione (hero con immagine a sinistra e testo a destra, pulsanti di navigazione).</li>
+    <li>Galleria — raccolta di "fumetti" / copertine con griglia e ricerca client-side.</li>
+    <li>About (Fase 1) — documento di progettazione e istruzioni di consegna.</li>
   </ul>
 
   <h3>3. Tipologie di contenuti</h3>
-  <p>Testi, immagini esterne, liste di link, card responsivi.</p>
+  <p>Testi descrittivi, immagine hero, immagini in griglia (copertine), liste di link, card responsive, pulsanti di azione.</p>
 
   <h3>4. Interazioni previste</h3>
-  <p>Filtri/search nella gallery, apertura dettagli immagine (futura estensione), navigazione client-side, semplici animazioni CSS opzionali.</p>
+  <ul>
+    <li>Ricerca client-side nella galleria (filtraggio istantaneo).</li>
+    <li>Navigazione client-side tramite Router (rotte: /, /gallery, /about).</li>
+    <li>Layout responsivo (desktop: immagine a sinistra / testo a destra; mobile: impilamento).</li>
+    <li>Link esterni aperti in nuova scheda, back-to-top nel footer.</li>
+  </ul>
 
-  <h3>5. Schema struttura</h3>
-  <p>Layout: Header (title+nav) → Main (router-outlet). Wireframe semplice: Home/Gallery/About.</p>
+  <h3>5. Scelte architetturali e implementative</h3>
+  <ul>
+    <li>Tutti i dati sono gestiti lato client: servizio in-memory DataService che fornisce risorse e items della galleria.</li>
+    <li>Componenti standalone Angular (App, Home, Gallery, About, Navbar) per semplicità di bootstrap e riuso.</li>
+    <li>Immagini temporanee via picsum.photos (seeded) per evitare dipendenze di asset locali; possono essere sostituite con URL di copertine reali.</li>
+    <li>Test aggiornati: App.spec utilizza RouterTestingModule per gestire RouterOutlet nei componenti standalone.</li>
+    <li>Header migliorato con brand (T&amp;C), logo stilizzato e navbar; footer aggiunto con link e social.</li>
+  </ul>
+
+  <h3>6. Wireframe / struttura</h3>
+  <p>Layout generale: Header (logo + titolo + nav) → Main (router-outlet) → Footer.</p>
+  <p>Home: contenuto principale in una riga a due colonne — sinistra: immagine hero; destra: titolo, breve descrizione e pulsanti "Galleria" / "Fase 1".</p>
+  <p>Gallery: search box in alto, griglia di card (immagine + titolo + breve descrizione).</p>
 </section>
